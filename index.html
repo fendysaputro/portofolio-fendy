@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portofolio — Fendy Saputro</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    :root {
+      --primary: #4f46e5;
+      --secondary: #6366f1;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 20px 30px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      margin: 40px 0;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    h1 {
+      font-size: 28px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    p.lead {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      background: var(--secondary);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(99, 102, 241, 0.4);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .project h3 {
+      font-size: 18px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .project p {
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+      transform: scale(1.03);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    form {
+      display: grid;
+      gap: 10px;
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-family: 'Poppins', sans-serif;
+      transition: border 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal .box {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+
+    .project {
+      text-align: center;
+      background: #fff;
+      padding: 20px;
+      margin: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      position: relative;
+      max-width: 600px;
+      width: 90%;
+    }
+
+    .popup img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .close {
+      position: absolute;
+      top: 8px;
+      right: 16px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .slider {
+      position: relative;
+    }
+
+    .prev,
+    .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      border: none;
+      font-size: 24px;
+      padding: 8px 12px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .prev {
+      left: -10px;
+    }
+
+    .next {
+      right: -10px;
+    }
+
+    .visit-btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 18px;
+      background: #007bff;
+      color: #fff;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .visit-btn:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="avatar">FS</div>
+        <div>
+          <strong>Fendy Saputro</strong><br>
+          <span style="font-size:13px;color:var(--muted)">Software Engineer • Bekasi</span>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Project</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Greetings, I am Fendy Saputro. 👋</h1>
+        <p class="lead">I work as a Software Engineer, with a primary focus on developing robust user experiences and
+          ensuring responsive design. Currently i'm focusing on moblie app development. Please find my expertise and a list of my projects below.</p>
+        <div class="skills" id="skills"></div>
+        <br>
+        <a href="#contact" class="btn" id="btnContact">Contact me</a>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h2>About me</h2>
+          <p style="color:var(--muted);font-size:14px">Highly knowledgeable and efficient Android Developer offering
+            skills and expertise to create innovative applications with sophisticated features. Meets timeline,
+            usability, and performance targets consistently with clean code. Contributes to new designs and feature
+            optimizations for continuous product development.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects">
+      <h2>My Projects</h2>
+      <div class="projects" id="projects-list"></div>
+    </section>
+
+    <!-- Popup -->
+    <div id="popup" class="popup" style="display: none;">
+      <div class="popup-content">
+        <span class="close">&times;</span>
+
+        <div class="slider">
+          <button class="prev">&#10094;</button>
+          <img id="popup-img" src="" alt="Project Image">
+          <button class="next">&#10095;</button>
+        </div>
+
+        <h3 id="popup-title"></h3>
+        <p id="popup-desc"></p>
+        <a id="popup-link" href="#" target="_blank" class="visit-btn">Visit Project</a>
+      </div>
+    </div>
+
+    <section id="contact" style="margin-top:40px">
+      <h2>Contact Me</h2>
+      <div class="card">
+        <form id="contactForm">
+          <input type="text" name="name" placeholder="Name" required />
+          <input type="email" name="email" placeholder="Email" required />
+          <textarea name="message" placeholder="Message" required></textarea>
+          <button type="submit" class="btn">Send Message</button>
+          <p id="formMsg" style="font-size:14px;color:var(--muted);"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Fendy Saputro — Made with ❤️ Using HTML & JavaScript
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <h2>Thank you!</h2>
+      <p>Your message was sent. I will contact you soon.</p>
+      <br>
+      <a href="#" class="btn" id="closeModal">Close</a>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      skills: ['Kotlin', 'Java', 'Android Development', 'React-Native', 'Flutter', 'Git'],
+      projects: [
+        {
+          title: "Android Apps Katalog Rumah Interactive using Augmented Reality",
+          desc: "This Android application for interactive home it's using 3D modeling for showing the object, and when camera directed to marker will showing the 3D model",
+          link: "#",
+          images: [
+            "images/project1.png",
+            "images/project2.png"
+          ]
+        },
+        {
+          title: "Android apps and iOS apps bukupedia_mobile using React-Native",
+          desc: "This Android and iOS apps, this using react-native and expo",
+          link: "https://play.google.com/store/apps/details?id=com.bukupedia.mobile",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        },
+        {
+          title: "AMG Media Monitoring Android App",
+          desc: "This Android apps for media monitoring the LCD advertising on the building, this is native apps using java language",
+          link: "https://play.google.com/store/apps/details?id=gdrive.com.amg.gdrive_uploader",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        },
+        {
+          title: "Media Monitoring System Android Apps",
+          desc: "This Android apps for media monitoring the LCD advertising on the building, this is native apps using java language",
+          link: "https://play.google.com/store/apps/details?id=com.amg.mms",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        },
+        {
+          title: "Player Activation Android Apps",
+          desc: "This Android apps for Activation the player in the LCD advertising on the building, this is native apps using java language",
+          link: "#",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        },
+        {
+          title: "Batavree Android Apps",
+          desc: "This Android apps for monitoring the truck in the company, this is native apps using java language",
+          link: "#",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        },
+        {
+          title: "Android Stuffshare apps",
+          desc: "This Android apps for collect secondhand that still can be use for another people",
+          link: "#",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        },
+        {
+          title: "Vision+ Android Apps",
+          desc: "This Android apps for watching tv live, video, original film, this apps using kotlin and exo player from google",
+          link: "https://play.google.com/store/apps/details?id=com.zte.iptvclient.android.idmnc",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        },
+        {
+          title: "Student Apps by Portal Sekolah",
+          desc: "This Android apps use for student in the school, this apps can use to examination, share the material and also some announcement",
+          link: "https://play.google.com/store/apps/details?id=com.diaalfabet.dia",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        },
+        {
+          title: "Android AquaEasy App",
+          desc: "This Android apps helping shrimp farmer for checking water quality, for input the feed data, this apps using full kotlin and also jetpack compose",
+          link: "https://play.google.com/store/apps/details?id=com.bosch.aquaeasy",
+          images: [
+            "images/project2.png",
+            "images/project1.png"
+          ]
+        }
+      ]
+    };
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const skillsEl = document.getElementById('skills');
+    DATA.skills.forEach(skill => {
+      const el = document.createElement('div');
+      el.className = 'skill';
+      el.textContent = skill;
+      skillsEl.appendChild(el);
+    });
+
+    const projectsList = document.getElementById('projects-list');
+    const popup = document.getElementById('popup');
+    const popupImg = document.getElementById('popup-img');
+    const popupTitle = document.getElementById('popup-title');
+    const popupDesc = document.getElementById('popup-desc');
+    const popupLink = document.getElementById('popup-link');
+    const closeBtn = document.querySelector('.close');
+    const prevBtn = document.querySelector('.prev');
+    const nextBtn = document.querySelector('.next');
+
+    let currentImages = [];
+    let currentIndex = 0;
+
+    // render projects
+    DATA.projects.forEach((p, i) => {
+      const el = document.createElement('article');
+      el.className = 'project';
+
+      el.innerHTML = `
+    <h3>
+      ${p.link
+          ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.title}</a>`
+          : p.title}
+    </h3>
+    <p>${p.desc}</p>
+    <button class="btn view-project" data-index="${i}">Show Project</button>
+  `;
+
+      projectsList.appendChild(el);
+    });
+
+
+    // popup handler (event delegation)
+    projectsList.addEventListener('click', (e) => {
+      const button = e.target.closest('.view-project');
+      if (!button) return;
+
+      const projectIndex = button.dataset.index;
+      currentImages = DATA.projects[projectIndex].images;
+      currentIndex = 0;
+      showImage();
+      popup.style.display = 'flex';
+    });
+
+    function showImage() {
+      popupImg.style.opacity = 0;
+      setTimeout(() => {
+        popupImg.src = currentImages[currentIndex];
+        popupImg.style.opacity = 1;
+      }, 150);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+      showImage();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % currentImages.length;
+      showImage();
+    });
+
+    closeBtn.addEventListener('click', () => popup.style.display = 'none');
+    window.addEventListener('click', (e) => {
+      if (e.target === popup) popup.style.display = 'none';
+    });
+
+    // modal contact
+    const modal = document.getElementById('modal');
+    document.getElementById('btnContact').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeModal').addEventListener('click', (e) => {
+      e.preventDefault();
+      modal.classList.remove('open');
+    });
+
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMsg.textContent = 'Mengirim...';
+      setTimeout(() => {
+        formMsg.textContent = '';
+        modal.classList.add('open');
+        form.reset();
+      }, 1000);
+    });
+  </script>
+</body>
+
+</html>
