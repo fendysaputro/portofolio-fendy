@@ -260,6 +260,8 @@
       justify-content: center;
       align-items: center;
       z-index: 999;
+      overflow: auto;
+      /* penting kalau gambar masih lebih tinggi dari viewport */
     }
 
     .popup-content {
@@ -268,15 +270,25 @@
       border-radius: 16px;
       text-align: center;
       position: relative;
-      max-width: 600px;
-      width: 90%;
+      max-width: 90%;
+      max-height: 90vh;
+      /* batas tinggi konten agar tidak melebihi layar */
+      overflow: auto;
     }
 
     .popup img {
-      width: 100%;
+      width: auto;
+      /* ubah dari 100% agar proporsinya sesuai */
+      max-width: 100%;
+      /* agar tidak melebihi lebar container */
+      max-height: 90vh;
+      /* agar tidak melebihi tinggi layar */
       height: auto;
       border-radius: 12px;
+      object-fit: contain;
+      /* memastikan gambar tidak terpotong */
     }
+
 
     .close {
       position: absolute;
@@ -349,7 +361,8 @@
       <div class="card">
         <h1>Greetings, I am Fendy Saputro. 👋</h1>
         <p class="lead">I work as a Software Engineer, with a primary focus on developing robust user experiences and
-          ensuring responsive design. Currently i'm focusing on moblie app development. Please find my expertise and a list of my projects below.</p>
+          ensuring responsive design. Currently i'm focusing on moblie app development. Please find my expertise and a
+          list of my projects below.</p>
         <div class="skills" id="skills"></div>
         <br>
         <a href="#contact" class="btn" id="btnContact">Contact me</a>
@@ -424,8 +437,9 @@
           desc: "This Android application for interactive home it's using 3D modeling for showing the object, and when camera directed to marker will showing the 3D model",
           link: "#",
           images: [
-            "images/project1.png",
-            "images/project2.png"
+            "images/AR/AR-1.jpg",
+            "images/AR/AR-2.jpg",
+            "images/AR/AR-3.jpg"
           ]
         },
         {
@@ -433,8 +447,9 @@
           desc: "This Android and iOS apps, this using react-native and expo",
           link: "https://play.google.com/store/apps/details?id=com.bukupedia.mobile",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/Bukupedia/Bukupedia-1.jpg",
+            "images/Bukupedia/Bukupedia-2.jpg",
+            "images/Bukupedia/Bukupedia-3.jpg"
           ]
         },
         {
@@ -442,8 +457,9 @@
           desc: "This Android apps for media monitoring the LCD advertising on the building, this is native apps using java language",
           link: "https://play.google.com/store/apps/details?id=gdrive.com.amg.gdrive_uploader",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/Media-Monitoring-1/mm-1.jpg",
+            "images/Media-Monitoring-1/mm-2.jpg",
+            "images/Media-Monitoring-1/mm-3.jpg"
           ]
         },
         {
@@ -451,8 +467,9 @@
           desc: "This Android apps for media monitoring the LCD advertising on the building, this is native apps using java language",
           link: "https://play.google.com/store/apps/details?id=com.amg.mms",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/Media-Monitoring-2/mmg-1.jpg",
+            "images/Media-Monitoring-2/mmg-2.jpg",
+            "images/Media-Monitoring-2/mmg-3.jpg"
           ]
         },
         {
@@ -460,8 +477,9 @@
           desc: "This Android apps for Activation the player in the LCD advertising on the building, this is native apps using java language",
           link: "#",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/Player-Activation/Player-Act-1.png",
+            "images/Player-Activation/Player-Act-2.png",
+            "images/Player-Activation/Player-Act-3.jpg"
           ]
         },
         {
@@ -469,8 +487,9 @@
           desc: "This Android apps for monitoring the truck in the company, this is native apps using java language",
           link: "#",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/Batavree/Batavree-1.jpg",
+            "images/Batavree/Batavree-2.jpg",
+            "images/Batavree/Batavree-3.jpg"
           ]
         },
         {
@@ -478,8 +497,9 @@
           desc: "This Android apps for collect secondhand that still can be use for another people",
           link: "#",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/Stuffshare/Stuffshare-1.jpg",
+            "images/Stuffshare/Stuffshare-2.jpg",
+            "images/Stuffshare/Stuffshare-3.jpg"
           ]
         },
         {
@@ -487,8 +507,9 @@
           desc: "This Android apps for watching tv live, video, original film, this apps using kotlin and exo player from google",
           link: "https://play.google.com/store/apps/details?id=com.zte.iptvclient.android.idmnc",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/Vision/Vision-1.jpg",
+            "images/Vision/Vision-2.jpg",
+            "images/Vision/Vision-3.jpg"
           ]
         },
         {
@@ -496,8 +517,9 @@
           desc: "This Android apps use for student in the school, this apps can use to examination, share the material and also some announcement",
           link: "https://play.google.com/store/apps/details?id=com.diaalfabet.dia",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/Portal-Sekolah/PS-1.png",
+            "images/Portal-Sekolah/PS-2.png",
+            "images/Portal-Sekolah/PS-3.png"
           ]
         },
         {
@@ -505,8 +527,9 @@
           desc: "This Android apps helping shrimp farmer for checking water quality, for input the feed data, this apps using full kotlin and also jetpack compose",
           link: "https://play.google.com/store/apps/details?id=com.bosch.aquaeasy",
           images: [
-            "images/project2.png",
-            "images/project1.png"
+            "images/AquaEasy/AE-1.jpg",
+            "images/AquaEasy/AE-2.jpg",
+            "images/AquaEasy/AE-3.jpg"
           ]
         }
       ]
